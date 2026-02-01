@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+    --color-bg-dark: #0d0c11;
+    --color-bg-sidebar: rgba(26, 25, 30, 0.4);
+    --color-bg-card: rgba(30, 29, 36, 0.6);
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-accent-purple: #8b5cf6;
+    --color-accent-glow: rgba(139, 92, 246, 0.3);
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-bg-dark text-white/90 antialiased overflow-hidden;
+        background-image:
+            radial-gradient(circle at 50% -20%, #2e2640 0%, transparent 60%),
+            radial-gradient(circle at -10% 30%, #1a1a2e 0%, transparent 40%);
+        height: 100vh;
+    }
+}
+
+@layer utilities {
+    .glass {
+        @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    }
+
+    .glass-dark {
+        @apply bg-[#0d0c11]/98 backdrop-blur-3xl border border-white/10 shadow-2xl;
+    }
+
+    .glow-purple {
+        box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+    }
+}
