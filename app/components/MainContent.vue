@@ -46,7 +46,7 @@
           <div class="flex items-center gap-0.5 md:gap-1">
             <AppDropdown>
               <template #trigger>
-                <InputTool icon="attach" label="Attach" class="scale-90 md:scale-100" />
+                <InputTool icon="attach" label="Attach" />
               </template>
               <template #items>
                 <button 
@@ -69,15 +69,15 @@
                 </button>
               </template>
             </AppDropdown>
-            <InputTool icon="settings" label="Settings" class="scale-90 md:scale-100" />
-            <InputTool icon="options" label="Options" class="scale-90 md:scale-100" />
+            <InputTool icon="settings" label="Settings" />
+            <InputTool icon="options" label="Options" />
           </div>
           <div class="flex items-center gap-1.5 md:gap-2">
-             <button @click="startRecording" class="p-2 md:p-2.5 rounded-xl transition-colors" :class="isRecording ? 'bg-purple-600/20 text-purple-400' : 'hover:bg-white/5 text-white/40'">
-               <svg xmlns="http://www.w3.org/2000/svg" width="18" md:width="20" height="18" md:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+             <button @click="startRecording" class="p-2 md:p-2.5 rounded-full transition-colors" :class="isRecording ? 'bg-purple-600/20 text-purple-400' : 'hover:bg-white/5 text-white/40'">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5 md:w-5 md:h-5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
              </button>
-             <button class="p-2 md:p-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 transition-all shadow-lg shadow-purple-900/20 group">
-               <svg xmlns="http://www.w3.org/2000/svg" width="18" md:width="20" height="18" md:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-y-0.5 transition-transform"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+             <button class="p-2 md:p-2.5 rounded-full bg-purple-600 hover:bg-purple-500 transition-all shadow-lg shadow-purple-900/20 group">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5 md:w-5 md:h-5 group-hover:-translate-y-0.5 transition-transform"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
              </button>
           </div>
         </div>

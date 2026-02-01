@@ -9,7 +9,7 @@
     <template v-else-if="icon === 'options'">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
     </template>
-    <span class="text-xs font-medium">{{ label }}</span>
+    <span class="text-xs font-medium hidden md:inline">{{ label }}</span>
   </button>
 </template>
 
