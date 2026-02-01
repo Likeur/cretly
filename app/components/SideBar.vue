@@ -1,8 +1,20 @@
 <template>
+  <div 
+    v-if="!isCollapsed" 
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden transition-opacity duration-500"
+    @click="$emit('close')"
+  ></div>
+
   <aside 
-    class="flex flex-col h-screen  backdrop-blur-xl transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) relative group z-40"
-    :class="isCollapsed ? 'w-20' : 'w-64'"
+    class="flex flex-col h-screen backdrop-blur-xl transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) z-50 overflow-hidden"
+    :class="[
+      'fixed md:relative',
+      isCollapsed ? '-translate-x-full md:translate-x-0 md:w-20' : 'translate-x-0 w-64 md:border-r md:border-white/5 lg:border-none md:bg-black/20 lg:bg-transparent md:backdrop-blur-xl lg:backdrop-none'
+    ]"
   >
+    <!-- On mobile, sidebar should probably have its own background since App container is displaced or we want clear contrast -->
+    <div class="absolute inset-0 bg-[#0d0c11] md:bg-transparent -z-10 h-full w-full"></div>
+
     <!-- Logo -->
     <div class="flex items-center py-8 overflow-hidden shrink-0 transition-all duration-500"
          :class="isCollapsed ? 'px-0 justify-center' : 'px-6 gap-3'">
@@ -168,6 +180,8 @@ const props = defineProps({
 
 const delayedCollapsed = ref(props.isCollapsed)
 const showUpgradeCard = ref(true)
+
+const emit = defineEmits(['close'])
 
 watch(() => props.isCollapsed, (newVal) => {
   if (newVal) {
